@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Printing Status Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+    <nav class="navbar">
+  <div class="nav">
+  <ul class="tabs">
+    <li><a href="{{ url_for('home') }}" class="tab-link active">🏠 Home</a></li>
+    <li><a href="{{ url_for('contact') }}" class="tab-link">📬 Contact</a></li>
+  </ul>
+</div>
+
+    <h1>🖨️ 3D Printing Status Predictor</h1>
+
+    <form method="POST" action="/predict">
+        <label>Layer:</label>
+        <input type="number" name="layer" min="0" max="60" value="30" required>
+
+        <label>Extruder Temperature (°C):</label>
+        <input type="number" name="extruder_temp" min="180" max="260" value="210" required>
+
+        <label>Bed Temperature (°C):</label>
+        <input type="number" name="bed_temp" min="50" max="110" value="70" required>
+
+        <label>Print Speed (mm/s):</label>
+        <input type="number" name="print_speed" min="20" max="100" value="60" required>
+
+        <label>Fan Speed (%):</label>
+        <input type="number" name="fan_speed" min="0" max="100" value="80" required>
+
+        <label>Material Type:</label>
+        <select name="material_type">
+            <option value="PLA">PLA</option>
+            <option value="PETG">PETG</option>
+            <option value="ABS">ABS</option>
+        </select>
+
+        <input type="submit" value="Predict Status">
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+        {% if prediction == 'Success' %}
+            <p style="color:green;">✅ Success! Your print settings are likely to work.</p>
+        {% else %}
+            <p style="color:red;">❌ Warning: Your print may fail with these settings.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>

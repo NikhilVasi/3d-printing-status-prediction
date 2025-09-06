@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home Page</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- ✅ Unified Navigation Bar -->
+<nav class="navbar">
+  <div class="nav">
+  <ul class="tabs">
+    <li><a href="{{ url_for('home') }}" class="tab-link active">🏠 Home</a></li>
+    <li><a href="{{ url_for('predict_page') }}" class="tab-link">📊 Predict</a></li>
+    <li><a href="{{ url_for('contact') }}" class="tab-link">📬 Contact</a></li>
+  </ul>
+</div>
+<!-- ✅ Main Content -->
+<div class="content-container fade-in-top">
+  <h2 class="title-pop">👋 Welcome to 3D Printing Status Predictor</h2>
+  <h3 class="slide-in-left">✨ Project Highlights:</h3>
+
+  
+  <div class="two-column">
+    <!-- Left Side: Text Blocks -->
+    <div class="text-blocks">
+      <div class="block">✅ <strong>Automates</strong> the classification of print job outcomes</div>
+      <div class="block">🧪 <strong>Optimizes</strong> settings for different material types</div>
+      <div class="block">🚫 <strong>Prevents</strong> failed prints by early prediction</div>
+      <div class="block">⚙️ <strong>Assists</strong> users in selecting ideal printing parameters</div>
+      <p class="note">📌 This project predicts status based on material type and other parameters.</p>
+    </div>
+
+    <!-- Right Side: Image Block -->
+    <div class="image-block">
+      <img src="{{ url_for('static', filename='3dprinting.png') }}" alt="3D Print" />
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

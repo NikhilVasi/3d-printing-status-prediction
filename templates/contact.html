@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact</title>
+
+  <!-- Link to CSS file -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='contact.css') }}">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- Navigation Bar (Row Format) -->
+  <nav class="navbar">
+  <div class="nav">
+  <ul class="tabs">
+    <li><a href="{{ url_for('home') }}" class="tab-link active">🏠 Home</a></li>
+    <li><a href="{{ url_for('predict_page') }}" class="tab-link">📊 Predict</a></li>
+  </ul>
+</div>
+  </nav>
+
+  <!-- Contact Content -->
+  <div class="content-container">
+    <h2 class="title-pop">📫 Contact Me</h2>
+    <h3 class="slide-in-left">Feel free to reach out via the links below:</h3>
+
+    <div class="text-blocks">
+      <div class="block">
+        <i class="fab fa-github"></i>
+        <a href="https://github.com/NikhilVasi" target="_blank">GitHub: Nikhil Vasi</a>
+      </div>
+      <div class="block">
+        <i class="fab fa-linkedin"></i>
+        <a href="https://www.linkedin.com/in/nikhil-vasi-840a64259/" target="_blank">LinkedIn: Nikhil Vasi</a>
+      </div>
+      <div class="block">
+        <i class="fas fa-envelope"></i>
+        <a href="mailto:nikhilvasi03@gmail.com">Email: nikhilvasi03@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

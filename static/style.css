@@ -1,0 +1,231 @@
+/* Reset and base */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  color: #222;
+  animation: fadeInBody 1s ease;
+}
+
+/* Navigation */
+.nav {
+  background-color: #1a1a1a;
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.tabs {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tab-link {
+  text-decoration: none;
+  color: white;
+  background: #007acc;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.tab-link:hover,
+.tab-link.active {
+  background: #00b3ff;
+  box-shadow: 0 0 10px rgba(0, 179, 255, 0.6);
+}
+
+/* Main Content Container */
+.content-container {
+  padding: 2rem 1rem;
+  max-width: 1200px;
+  margin: auto;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* Section Title */
+.title-pop {
+  font-size: 2.2rem;
+  color: #007acc;
+  animation: popUp 1s ease-in-out;
+}
+
+/* Highlights Subtitle */
+.slide-in-left {
+  font-size: 1.4rem;
+  color: #333;
+  margin-top: 1rem;
+  animation: slideLeft 1s ease-in-out;
+}
+
+.note {
+  font-style: italic;
+  color: #555;
+  margin-top: 1rem;
+  animation: slideRight 1s ease-in-out;
+}
+
+/* Animated List */
+.list-animated li {
+  margin: 0.5rem 0;
+  opacity: 0;
+  animation: fadeInList 0.7s ease forwards;
+}
+
+.list-animated li:nth-child(1) { animation-delay: 0.2s; }
+.list-animated li:nth-child(2) { animation-delay: 0.4s; }
+.list-animated li:nth-child(3) { animation-delay: 0.6s; }
+.list-animated li:nth-child(4) { animation-delay: 0.8s; }
+
+/* Two-column layout */
+.two-column {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.text-blocks {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.block {
+  background: linear-gradient(145deg, #ffffff, #eaf6ff);
+  border-left: 6px solid #007acc;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,122,204,0.15);
+  transition: all 0.3s ease;
+  animation: fadeInUp 1s ease;
+}
+
+.block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 30px rgba(0,122,204,0.3);
+}
+
+.image-block {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: zoomIn 1s ease-in-out;
+}
+
+.image-block img {
+  max-width: 60%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .two-column {
+    flex-direction: column-reverse;
+  }
+
+  .text-blocks, .image-block {
+    width: 100%;
+  }
+}
+
+/* Form Styling */
+form {
+  background: #fff;
+  padding: 2rem;
+  margin: 3rem auto;
+  border-radius: 12px;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: grid;
+  gap: 1rem;
+  animation: slideInCenter 1s ease;
+}
+
+form label {
+  font-weight: 600;
+}
+
+form input[type="number"],
+form select {
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+
+form input[type="submit"] {
+  background-color: #007acc;
+  color: white;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+form input[type="submit"]:hover {
+  background-color: #005ea8;
+}
+
+/* Prediction Output */
+h2 {
+  text-align: center;
+  color: #007a33;
+  margin-top: 2rem;
+}
+
+/* Animations */
+@keyframes fadeInBody {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInList {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideLeft {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideRight {
+  from { transform: translateX(50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideInCenter {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
